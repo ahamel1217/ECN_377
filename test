@@ -198,3 +198,18 @@ se2 <- s[3,2]
 t_hand2 <- b2/se2
 t_table2 <- s[3,3]
 t <- bjhat/sebj
+
+data("wage1")
+reg <- lm(log(wage) ~educ + exper + tenure, data=wage1)
+s <- summary(reg)$coefficients
+texper <- s[3,3]
+a <- .05
+c05 <- qt(1-a, df = nrow(wage1) - 3- 1)
+#t > c so reject the null
+
+reg <- lm(math10 ~ totcomp + staff + enroll, data=meap93)
+s <- summary(reg)$coefficients
+tenroll <- s[4,3]
+a <- .05
+c95 <- qt(a, df = nrow(meap93) - 3 - 1)
+#t>c, so fail to reject null
