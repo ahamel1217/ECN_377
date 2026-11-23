@@ -222,3 +222,8 @@ s <- summary(reg)$coefficients
 t <- s[4,3]
 abs(t) > c
 #reject null because |-3.2| > 1.9
+#what about at the 1% level?
+a <- .01
+c = qt(1-a/2, df=nrow(gpa1)-3-1)
+abs(t) > c
+#TRUE = reject
