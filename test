@@ -227,3 +227,10 @@ a <- .01
 c = qt(1-a/2, df=nrow(gpa1)-3-1)
 abs(t) > c
 #TRUE = reject
+#New hypothesis ~ something other than bj=0 ((s[2,1]-1)/s[2,2]) t-value by hamd
+reg <- lm(log(crime) ~ log(enroll), data = campus)
+s <- summary(reg)$coefficients
+t <- (s[2,1]-1)/s[2,2]    # t for H0: beta = 1  
+a <- .05
+c = qt(1-a, df=nrow(campus)-1-1)         
+abs(t) > c
