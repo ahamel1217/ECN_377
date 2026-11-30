@@ -242,3 +242,11 @@ t_enroll <- (s[2,1]-1)/s[2,2]    # t for H0: beta = 1
 p_enroll <- 2 * (1-pt(abs(t_enroll), df=nrow(campus) - 1-1))   # two-sided p-value   (hint: 2 * (1 - pt(...)))
 p_enroll>.05 #(gave false) reject
 p_enroll>.01 #(gave true) FTR
+#~~~~~~~~~~~~~~~~~~~~~~~ConfidenceIntervals~~~~~~~~~~~~~~~~~~~~~~
+data("hprice2")
+reg <- lm(log(price) ~ log(nox) + log(dist) + rooms + stratio, data = hprice2)
+a <- 0.05
+ci <- confint(reg, level=1-a)          
+ci
+## Is -1 inside the log(nox) CI? Reject H0: beta = -1 at 5%?   ANSWER:yes so FTR
+## Is 0 inside? Reject H0: beta = 0 at 5%?                     ANSWER:no so Reject
