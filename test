@@ -234,19 +234,30 @@ t <- (s[2,1]-1)/s[2,2]    # t for H0: beta = 1
 a <- .05
 c = qt(1-a, df=nrow(campus)-1-1)         
 abs(t) > c
+#~~~~~~~~~~~~~~Upper-Bound~~~~~~~~~~~~~~~~~~~~~~~~~~
+a = .05
+bj=2.55
+sebj=1.51
+c = qt(1-(a/2), df=25)
+c = qt(0.975, df=25)
+ub = bj +(c*sebj)
 #~~~~~~~~~~~~~~~~~~~~~~~~Pvalues~~~~~~~~~~~~~~~~~~~~~~~~
 data("campus")
 reg <- lm(log(crime) ~ log(enroll), data = campus)
 s <- summary(reg)$coefficients
-t_enroll <- (s[2,1]-1)/s[2,2]    # t for H0: beta = 1
-p_enroll <- 2 * (1-pt(abs(t_enroll), df=nrow(campus) - 1-1))   # two-sided p-value   (hint: 2 * (1 - pt(...)))
-p_enroll>.05 #(gave false) reject
-p_enroll>.01 #(gave true) FTR
+s
+tj <- (s[2,1]-1)/s[2,2]    # t for H0: beta = 1
+pj <- 2 * (1-pt(abs(tj), df=reg$df.residual))   # two-sided p-value   (hint: 2 * (1 - pt(...)))
+pj>.05 #(gave false) reject
+pj>.01 #(gave true) FTR
 #~~~~~~~~~~~~~~~~~~~~~~~ConfidenceIntervals~~~~~~~~~~~~~~~~~~~~~~
 data("hprice2")
 reg <- lm(log(price) ~ log(nox) + log(dist) + rooms + stratio, data = hprice2)
 a <- 0.05
 ci <- confint(reg, level=1-a)          
+ci
+## Is -1 inside the log(nox) CI? Reject H0: beta = -1 at 5%?   ANSWER:yes so FTR
+## Is 0 inside? Reject H0: beta = 0 at 5%?                     ANSWER:no so Reject1-a)          
 ci
 ## Is -1 inside the log(nox) CI? Reject H0: beta = -1 at 5%?   ANSWER:yes so FTR
 ## Is 0 inside? Reject H0: beta = 0 at 5%?                     ANSWER:no so Reject
