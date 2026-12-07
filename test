@@ -146,7 +146,7 @@ regMLR <- lm(price ~ bdrms + sqrft, data = hprice1)
 b2hat <- regMLR$coefficients[3]
 regdelta <- lm(sqrft ~ bdrms, data = hprice1)
 delta1 <- reg2$coefficients[2]
-b2hat*delta1
+bias <- b2hat*delta1
 
 b1tilde <- 0.74
 b2hat <- 1.05
@@ -162,6 +162,7 @@ k <- 2
 df <- n-k-1
 SSR <- sum(reg$residuals^2)
 o <- sqrt(SSR/df)
+o2 <- SSR/df
 summary(reg) #residual standard error
 
 ## SSTj for educ
@@ -183,49 +184,55 @@ regMLR <- reg <- lm(price ~ sqrft + bdrms + lotsize, data = hprice1)
 SSR <- sum(regMLR$residuals^2)
 n <-nrow(hprice1)
 sigma <- sqrt(SSR/(n-3-1))
+SSTform <- sum((x - mean(x))^2))
 SSTj <- sum((hprice1$bdrms - mean(hprice1$bdrms))^2)
+
 R2 <- summary(lm(bdrms~sqrft+lotsize, data=hprice1))$r.squared
 se <- sigma/sqrt(SSTj* (1-R2))
 #Check
 summary(regMLR)$coefficients
 summary(regMLR)
-#~~~~~~~~~~~~t-tests~~~~~~~~~~~~~~~~~~~~~~~~~
+#~~~~~~~~~~~~1 sided t-tests~~~~~~~~~~~~~~~~~~~~~~~~~
 library(wooldridge)
 reg <- lm(log(wage) ~ educ + exper + tenure, data=wage1)
 s <- summary(reg)$coefficients
-b2 <- s[3,1]
-se2 <- s[3,2]
-t_hand2 <- b2/se2
-t_table2 <- s[3,3]
+bj <- s[3,1]
+sebj <- s[3,2]
+tbyhand <- b2/se2
+tj <- s[3,3]
 t <- bjhat/sebj
 
-data("wage1")
+#Right Tialed: H1: B_tenure > 0
 reg <- lm(log(wage) ~educ + exper + tenure, data=wage1)
 s <- summary(reg)$coefficients
-texper <- s[3,3]
+tj <- s[3,3]
 a <- .05
-c05 <- qt(1-a, df = nrow(wage1) - 3- 1)
+c95 <- qt(1-a, df = nrow(wage1) - 3- 1)
+tj > c95 #must be true to reject
 #t > c so reject the null
 
+#Left-tailed: H1: B_enroll < 0
 reg <- lm(math10 ~ totcomp + staff + enroll, data=meap93)
 s <- summary(reg)$coefficients
-tenroll <- s[4,3]
+tj <- s[4,3]
 a <- .05
-c95 <- qt(a, df = nrow(meap93) - 3 - 1)
-#t>c, so fail to reject null
+c05 <- qt(a, df = nrow(meap93) - 3 - 1)
+tj < c05 #must be true to reject
+#t > c, so fail to reject null
 
+#~~~~~~~~~~~~~~~~~~~2 sided t test ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 library(wooldridge)
 reg = lm(colGPA ~ hsGPA + ACT + skipped, data=gpa1)
 a <- .05
-c = qt(1-a/2, df=nrow(gpa1)-3-1)
+c95 = qt(1-a/2, df=nrow(gpa1)-3-1)
 s <- summary(reg)$coefficients
 t <- s[4,3]
-abs(t) > c
-#reject null because |-3.2| > 1.9
+abs(t95) > c95
+#TRUE = reject
 #what about at the 1% level?
 a <- .01
-c = qt(1-a/2, df=nrow(gpa1)-3-1)
-abs(t) > c
+c99 = qt(1-a/2, df=nrow(gpa1)-3-1)
+abs(t) > c99
 #TRUE = reject
 #~~~~~~~~~something other than bj=0 ((s[2,1]-1)/s[2,2])~~~~~~~~~~~~~~~~~
 reg <- lm(log(crime) ~ log(enroll), data = campus)
@@ -248,8 +255,8 @@ s <- summary(reg)$coefficients
 s
 tj <- (s[2,1]-1)/s[2,2]    # t for H0: beta = 1
 pj <- 2 * (1-pt(abs(tj), df=reg$df.residual))   # two-sided p-value   (hint: 2 * (1 - pt(...)))
-pj>.05 #(gave false) reject
-pj>.01 #(gave true) FTR
+pj<.05 #(gave true) reject
+pj<.01 #(gave false) FTR
 #~~~~~~~~~~~~~~~~~~~~~~~ConfidenceIntervals~~~~~~~~~~~~~~~~~~~~~~
 data("hprice2")
 reg <- lm(log(price) ~ log(nox) + log(dist) + rooms + stratio, data = hprice2)
@@ -257,6 +264,7 @@ a <- 0.05
 ci <- confint(reg, level=1-a)          
 ci
 ## Is -1 inside the log(nox) CI? Reject H0: beta = -1 at 5%?   ANSWER:yes so FTR
+## Is 0 inside? Reject H0: beta = 0 at 5%?                     ANSWER:no so Reject
 ## Is 0 inside? Reject H0: beta = 0 at 5%?                     ANSWER:no so Reject1-a)          
 ci
 ## Is -1 inside the log(nox) CI? Reject H0: beta = -1 at 5%?   ANSWER:yes so FTR
